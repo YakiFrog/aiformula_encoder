@@ -1,14 +1,7 @@
-
-
 #!/usr/bin/env python3
 """シンプルなシリアル受信プリンタ
-
 使い方:
-  python3 python/main.py <PORT>
-
-例:
-  python3 python/main.py /dev/cu.usbmodem101
-
+python3 python/main.py 
 ボーレートは 115200 固定で、シリアルから受け取った行をそのまま標準出力に出します。
 """
 
@@ -21,18 +14,15 @@ except Exception:
 	print("pyserial が見つかりません。pip install -r python/requirements.txt を実行してください。")
 	sys.exit(1)
 
+DEFAULT_PORT = '/dev/cu.usbmodem101'
+BAUD = 115200
 
 def main():
-	if len(sys.argv) != 2:
-		print("Usage: python3 python/main.py <PORT>")
-		sys.exit(1)
-
-	port = sys.argv[1]
-	baud = 115200
-	print(f"Opening {port} at {baud}bps. Ctrl-C to exit.")
+	port = DEFAULT_PORT
+	print(f"Opening {port} at {BAUD}bps. Ctrl-C to exit.")
 
 	try:
-		with serial.Serial(port, baudrate=baud, timeout=1) as ser:
+		with serial.Serial(port, baudrate=BAUD, timeout=1) as ser:
 			time.sleep(0.1)
 			while True:
 				try:
